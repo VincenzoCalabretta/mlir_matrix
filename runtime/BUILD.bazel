@@ -1,0 +1,12 @@
+package(default_visibility = ["//visibility:public"])
+
+cc_library(
+    name = "runtime",
+    srcs = ["mmaccel_runtime.cpp"],
+    hdrs = ["mmaccel_runtime.h"],
+    copts = [
+        "-fno-exceptions",
+        "-fno-rtti",
+    ],
+    deps = ["@zub_1cg//sdk/bsp/apu:xilinx_runtime"],
+)

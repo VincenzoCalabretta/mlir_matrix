@@ -1,0 +1,22 @@
+package(default_visibility = ["//visibility:public"])
+
+py_binary(
+    name = "analyze",
+    srcs = ["analyze.py"],
+    main = "analyze.py",
+)
+
+sh_binary(
+    name = "report",
+    srcs = ["report.sh"],
+    data = [":analyze"],
+)
+
+sh_test(
+    name = "report_test",
+    srcs = ["test_report.sh"],
+    data = [
+        ":analyze",
+        "testdata/sample.txt",
+    ],
+)

@@ -1,0 +1,16 @@
+module(
+    name = "mlir_matrix",
+    version = "0.1.0",
+)
+
+bazel_dep(name = "platforms", version = "0.0.11")
+bazel_dep(name = "rules_cc", version = "0.1.1")
+bazel_dep(name = "zub_1cg", version = "0.1.0")
+git_override(
+    module_name = "zub_1cg",
+    commit = "ed1751f8575f592dcaf9978f86d4a08c7b54a8a9",
+    remote = "ssh://git@10.10.0.101/v/zub_1cg.git",
+)
+
+mlir = use_extension("//tools/mlir:extension.bzl", "mlir_config")
+use_repo(mlir, "nix_mlir")

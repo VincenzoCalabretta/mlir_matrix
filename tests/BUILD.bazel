@@ -1,0 +1,24 @@
+load("@zub_1cg//sdk/rules:defs.bzl", "firmware_elf_test", "onboard_firmware_test")
+
+package(default_visibility = ["//visibility:public"])
+
+onboard_firmware_test(
+    name = "onboard_benchmark",
+    data = ["@zub_1cg//tooling/zub_ctl"],
+    firmware = "//firmware:benchmark",
+    test_script = "onboard_benchmark.sh",
+)
+
+firmware_elf_test(
+    name = "benchmark_elf_test",
+    expected_entry = "0x0",
+    expected_machine = "aarch64",
+    expected_memory_range = "0x0:0x80000000",
+    firmware = "//firmware:benchmark",
+    firmware_platform = "@zub_1cg//sdk/platforms:apu_a53",
+    required_symbols = [
+        "mmaccel_matmul_accel",
+        "mmaccel_matmul_cpu",
+        "mmaccel_runtime_submit",
+    ],
+)

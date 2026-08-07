@@ -1,0 +1,8 @@
+[SERIAL] backend,iteration,a53_cycles,nanoseconds,pl_cycles,status,checksum
+[SERIAL] cpu,0,99,990,0,0,0x1234ABCD
+[SERIAL] cpu,1,100,1000,0,0,0x1234ABCD
+[SERIAL] cpu,2,101,1010,0,0,0x1234ABCD
+[SERIAL] accelerator,0,49,490,40,0,0x1234ABCD
+[SERIAL] accelerator,1,50,500,40,0,0x1234ABCD
+[SERIAL] accelerator,2,51,510,40,0,0x1234ABCD
+[SERIAL] [TEST PASS] mmaccel_benchmark

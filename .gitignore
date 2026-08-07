@@ -1,0 +1,11 @@
+/bazel-*
+/result
+/.direnv
+/.cache
+/fpga/build
+/benchmark-results
+*.jou
+*.log
+*.str
+*.wdb
+*.pb

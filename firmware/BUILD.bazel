@@ -1,0 +1,18 @@
+load("@zub_1cg//sdk/rules:defs.bzl", "a53_firmware")
+
+package(default_visibility = ["//visibility:public"])
+
+a53_firmware(
+    name = "benchmark",
+    srcs = [
+        "benchmark.cpp",
+        "//compiler:kernel_accelerator",
+        "//compiler:kernel_cpu",
+    ],
+    extra_copts = [
+        "-fno-exceptions",
+        "-fno-rtti",
+        "-fno-threadsafe-statics",
+    ],
+    deps = ["//runtime"],
+)

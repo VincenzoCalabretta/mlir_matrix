@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "part": "xczu1cg-sbva484-1-e",
+  "vivado": "2023.2",
+  "source_revision": "uncommitted",
+  "artifacts": {
+    "mmaccel.bit": "29132a9d8b0ee12bee7a11273fc0bcbf839688a272fa380935d75ac7fb7e736d",
+    "psu_init.tcl": "ee38a3b846798523c7278b0219dd20befdb868e4da40f5bba241f5772f56d2dc"
+  }
+}

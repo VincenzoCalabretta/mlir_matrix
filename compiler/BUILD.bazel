@@ -1,0 +1,110 @@
+load(":kernel_rule.bzl", "mmaccel_kernel")
+
+package(default_visibility = ["//visibility:public"])
+
+genrule(
+    name = "dialect_decls",
+    srcs = [
+        "include/mmaccel/IR/MMAccelDialect.td",
+        "include/mmaccel/IR/MMAccelOps.td",
+        "@nix_mlir//:td_files",
+        "@nix_mlir//:mlir_include/mlir/IR/OpBase.td",
+    ],
+    outs = ["include/mmaccel/IR/MMAccelDialect.h.inc"],
+    cmd = "$(execpath @nix_mlir//:bin/mlir-tblgen) -I compiler/include -I $$(dirname $(execpath @nix_mlir//:mlir_include/mlir/IR/OpBase.td))/../.. -gen-dialect-decls -dialect=mmaccel $(location include/mmaccel/IR/MMAccelDialect.td) -o $@",
+    tools = ["@nix_mlir//:bin/mlir-tblgen"],
+)
+
+genrule(
+    name = "dialect_defs",
+    srcs = [
+        "include/mmaccel/IR/MMAccelDialect.td",
+        "include/mmaccel/IR/MMAccelOps.td",
+        "@nix_mlir//:td_files",
+        "@nix_mlir//:mlir_include/mlir/IR/OpBase.td",
+    ],
+    outs = ["include/mmaccel/IR/MMAccelDialect.cpp.inc"],
+    cmd = "$(execpath @nix_mlir//:bin/mlir-tblgen) -I compiler/include -I $$(dirname $(execpath @nix_mlir//:mlir_include/mlir/IR/OpBase.td))/../.. -gen-dialect-defs -dialect=mmaccel $(location include/mmaccel/IR/MMAccelDialect.td) -o $@",
+    tools = ["@nix_mlir//:bin/mlir-tblgen"],
+)
+
+genrule(
+    name = "op_decls",
+    srcs = [
+        "include/mmaccel/IR/MMAccelDialect.td",
+        "include/mmaccel/IR/MMAccelOps.td",
+        "@nix_mlir//:td_files",
+        "@nix_mlir//:mlir_include/mlir/IR/OpBase.td",
+    ],
+    outs = ["include/mmaccel/IR/MMAccelOps.h.inc"],
+    cmd = "$(execpath @nix_mlir//:bin/mlir-tblgen) -I compiler/include -I $$(dirname $(execpath @nix_mlir//:mlir_include/mlir/IR/OpBase.td))/../.. -gen-op-decls $(location include/mmaccel/IR/MMAccelOps.td) -o $@",
+    tools = ["@nix_mlir//:bin/mlir-tblgen"],
+)
+
+genrule(
+    name = "op_defs",
+    srcs = [
+        "include/mmaccel/IR/MMAccelDialect.td",
+        "include/mmaccel/IR/MMAccelOps.td",
+        "@nix_mlir//:td_files",
+        "@nix_mlir//:mlir_include/mlir/IR/OpBase.td",
+    ],
+    outs = ["include/mmaccel/IR/MMAccelOps.cpp.inc"],
+    cmd = "$(execpath @nix_mlir//:bin/mlir-tblgen) -I compiler/include -I $$(dirname $(execpath @nix_mlir//:mlir_include/mlir/IR/OpBase.td))/../.. -gen-op-defs $(location include/mmaccel/IR/MMAccelOps.td) -o $@",
+    tools = ["@nix_mlir//:bin/mlir-tblgen"],
+)
+
+cc_library(
+    name = "mmaccel_compiler",
+    srcs = [
+        "lib/IR/MMAccelDialect.cpp",
+        "lib/Transforms/LowerMMAccel.cpp",
+        ":dialect_defs",
+        ":op_defs",
+    ],
+    hdrs = [
+        "include/mmaccel/IR/MMAccelDialect.h",
+        "include/mmaccel/Transforms/Passes.h",
+        ":dialect_decls",
+        ":op_decls",
+    ],
+    includes = ["include"],
+    deps = ["@nix_mlir//:mlir"],
+)
+
+cc_binary(
+    name = "mmaccel-opt",
+    srcs = ["tools/mmaccel-opt.cpp"],
+    deps = [
+        ":mmaccel_compiler",
+        "@nix_mlir//:mlir",
+    ],
+)
+
+mmaccel_kernel(
+    name = "kernel_cpu",
+    src = "kernel.mlir",
+    backend = "cpu",
+    entry_symbol = "mmaccel_matmul_cpu",
+)
+
+mmaccel_kernel(
+    name = "kernel_accelerator",
+    src = "kernel.mlir",
+    backend = "accelerator",
+    entry_symbol = "mmaccel_matmul_accel",
+)
+
+exports_files(["kernel_rule.bzl"])
+
+sh_test(
+    name = "lowering_test",
+    srcs = ["test_lowering.sh"],
+    data = [
+        "kernel.mlir",
+        "tests/invalid_shape.mlir",
+        ":mmaccel-opt",
+        "@nix_mlir//:llvm_lib/libLLVM.so.19.1",
+        "@nix_mlir//:mlir_lib/libMLIR.so.19.1",
+    ],
+)

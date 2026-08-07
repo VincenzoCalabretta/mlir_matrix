@@ -1,0 +1,19 @@
+package(default_visibility = ["//visibility:public"])
+
+filegroup(
+    name = "rtl",
+    srcs = [
+        "mmaccel_axi.sv",
+        "mmaccel_axi_wrapper.v",
+        "mmaccel_core.sv",
+    ],
+)
+
+sh_test(
+    name = "core_test",
+    srcs = ["test_core.sh"],
+    data = [
+        "mmaccel_core.sv",
+        "tb/mmaccel_core_tb.sv",
+    ],
+)

@@ -1,0 +1,17 @@
+common --enable_bzlmod
+build --action_env=PATH
+build --action_env=PKG_CONFIG_PATH
+build --action_env=MLIR_BIN
+build --action_env=MLIR_INCLUDE
+build --action_env=MLIR_LIB
+build --action_env=LLVM_BIN
+build --action_env=LLVM_INCLUDE
+build --action_env=LLVM_LIB
+build --action_env=ARM_GCC_BIN
+build --action_env=AARCH64_GCC_BIN
+build --sandbox_add_mount_pair=/nix
+build --verbose_failures
+build:host --platforms=@zub_1cg//sdk/platforms:host
+test:host --platforms=@zub_1cg//sdk/platforms:host
+test:onboard --spawn_strategy=local
+test:onboard --test_output=streamed
