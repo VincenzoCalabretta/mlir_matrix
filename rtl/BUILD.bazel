@@ -6,6 +6,16 @@ filegroup(
         "mmaccel_axi.sv",
         "mmaccel_axi_wrapper.v",
         "mmaccel_core.sv",
+        "mmaccel_status_rgb.sv",
+    ],
+)
+
+sh_test(
+    name = "status_rgb_test",
+    srcs = ["test_status_rgb.sh"],
+    data = [
+        "mmaccel_status_rgb.sv",
+        "tb/mmaccel_status_rgb_tb.sv",
     ],
 )
 

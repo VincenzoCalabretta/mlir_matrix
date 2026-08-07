@@ -58,7 +58,8 @@ module mmaccel_axi (
     (* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 m_axis TREADY" *)
     input  logic        m_axis_tready,
     (* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 m_axis TLAST" *)
-    output logic        m_axis_tlast
+    output logic        m_axis_tlast,
+    output logic [2:0]  status_rgb_led
 );
   logic [5:0] awaddr;
   logic [31:0] wdata;
@@ -68,6 +69,8 @@ module mmaccel_axi (
   logic [3:0] debug_state;
   logic [9:0] debug_input_beat;
   logic [10:0] debug_output_beat;
+  logic [2:0] led_override_rgb;
+  logic led_override_enable;
 
   assign s_axi_awready = !aw_hold && !s_axi_bvalid;
   assign s_axi_wready = !w_hold && !s_axi_bvalid;
@@ -84,6 +87,8 @@ module mmaccel_axi (
       s_axi_rdata <= 0;
       start <= 0;
       soft_reset <= 0;
+      led_override_rgb <= 0;
+      led_override_enable <= 0;
     end else begin
       start <= 0;
       soft_reset <= 0;
@@ -99,6 +104,9 @@ module mmaccel_axi (
         if (awaddr[5:2] == 0) begin
           start <= wdata[0];
           soft_reset <= wdata[1];
+        end else if (awaddr[5:2] == 4'h6) begin
+          led_override_rgb <= wdata[2:0];
+          led_override_enable <= wdata[8];
         end
         aw_hold <= 0;
         w_hold <= 0;
@@ -115,6 +123,8 @@ module mmaccel_axi (
           4'h4: s_axi_rdata <= 32'h0001_0000;
           4'h5: s_axi_rdata <= {7'h0, debug_output_beat,
                                 debug_input_beat, debug_state};
+          4'h6: s_axi_rdata <= {23'h0, led_override_enable,
+                                5'h0, led_override_rgb};
           default: s_axi_rdata <= 32'h0;
         endcase
         s_axi_rvalid <= 1;
@@ -131,5 +141,11 @@ module mmaccel_axi (
       .s_axis_tdata, .s_axis_tkeep, .s_axis_tvalid, .s_axis_tready,
       .s_axis_tlast, .m_axis_tdata, .m_axis_tkeep, .m_axis_tvalid,
       .m_axis_tready, .m_axis_tlast
+  );
+
+  mmaccel_status_rgb status_led (
+      .aresetn, .idle, .busy, .done, .protocol_error,
+      .override_enable(led_override_enable),
+      .override_rgb(led_override_rgb), .status_rgb_led
   );
 endmodule

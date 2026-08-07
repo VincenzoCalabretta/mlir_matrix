@@ -20,6 +20,8 @@ set_property -dict [list \
   CONFIG.c_s2mm_burst_size {64}] $dma
 
 set accel [create_bd_cell -type module -reference mmaccel_axi_wrapper accelerator]
+make_bd_pins_external -name status_rgb_led \
+  [get_bd_pins accelerator/status_rgb_led]
 set control_ic [create_bd_cell -type ip -vlnv xilinx.com:ip:smartconnect:* control_ic]
 set_property CONFIG.NUM_MI {2} $control_ic
 set data_ic [create_bd_cell -type ip -vlnv xilinx.com:ip:smartconnect:* data_ic]

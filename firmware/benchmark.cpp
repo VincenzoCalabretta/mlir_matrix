@@ -114,6 +114,7 @@ extern "C" int main(void) {
     xil_printf("[TEST FAIL] accelerator version\r\n");
     return 1;
   }
+  mmaccel_status_led_set(MMACCEL_LED_CYAN);
   const int32_t cpu_status = mmaccel_matmul_cpu(lhs, rhs, cpu_output);
   const int32_t accelerator_status =
       mmaccel_matmul_accel(lhs, rhs, accelerator_output);
@@ -129,6 +130,7 @@ extern "C" int main(void) {
     print_u64(metrics.pl_cycles);
     xil_printf("\r\n");
     xil_printf("[TEST FAIL] correctness\r\n");
+    mmaccel_status_led_set(MMACCEL_LED_RED);
     return 1;
   }
 
@@ -136,12 +138,14 @@ extern "C" int main(void) {
     mmaccel_matmul_cpu(lhs, rhs, cpu_output);
     if (mmaccel_matmul_accel(lhs, rhs, accelerator_output) != 0) {
       xil_printf("[TEST FAIL] accelerator warmup\r\n");
+      mmaccel_status_led_set(MMACCEL_LED_RED);
       return 1;
     }
   }
 
   xil_printf("backend,iteration,a53_cycles,nanoseconds,pl_cycles,status,checksum\r\n");
   const uint32_t expected_checksum = checksum(cpu_output);
+  mmaccel_status_led_set(MMACCEL_LED_BLUE);
   for (size_t i = 0; i < kSamples; ++i) {
     const uint64_t begin = mmaccel_read_cycles();
     const int32_t status = mmaccel_matmul_cpu(lhs, rhs, cpu_output);
@@ -149,6 +153,7 @@ extern "C" int main(void) {
     cpu_samples[i] = elapsed;
     print_csv("cpu", i, elapsed, 0, status, checksum(cpu_output), frequency);
   }
+  mmaccel_status_led_auto();
   for (size_t i = 0; i < kSamples; ++i) {
     const uint64_t begin = mmaccel_read_cycles();
     const int32_t status = mmaccel_matmul_accel(lhs, rhs, accelerator_output);
@@ -160,11 +165,20 @@ extern "C" int main(void) {
               actual_checksum, frequency);
     if (status != 0 || actual_checksum != expected_checksum) {
       xil_printf("[TEST FAIL] measured iteration\r\n");
+      mmaccel_status_led_set(MMACCEL_LED_RED);
       return 1;
     }
   }
   print_summary("cpu", cpu_samples, frequency);
   print_summary("accelerator", accelerator_samples, frequency);
+  mmaccel_status_led_set(MMACCEL_LED_GREEN);
+  const uint32_t led_control = mmaccel_status_led_control();
+  xil_printf("status_led,0x%08x\r\n", led_control);
+  if (led_control != 0x00000102U) {
+    mmaccel_status_led_set(MMACCEL_LED_RED);
+    xil_printf("[TEST FAIL] status LED readback\r\n");
+    return 1;
+  }
   xil_printf("[TEST PASS] mmaccel_benchmark\r\n");
   return 0;
 }

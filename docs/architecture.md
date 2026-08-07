@@ -35,6 +35,21 @@ The accelerator occupies `0xA0000000..0xA000ffff`; AXI DMA occupies
 | `0x08` | CORE_CYCLES_LO | Low half of the latched 100 MHz cycle count |
 | `0x0c` | CORE_CYCLES_HI | High half of the cycle count |
 | `0x10` | VERSION | Hardware ABI version, currently `0x00010000` |
+| `0x14` | DEBUG | Core state and input/output beat counters |
+| `0x18` | LED_CONTROL | Bits 2:0 are R/G/B; bit 8 enables software override |
+
+## Status RGB LED
+
+The PL drives ZUBoard user RGB LED D4. In automatic mode it is off during
+reset, blue while the accelerator is idle, yellow while a matrix operation is
+running, green after completion, and red after a stream protocol error. Error
+has priority over the other states. The A53 can write `LED_CONTROL` to override
+the automatic color; clearing bit 8 restores automatic mode.
+
+The runtime exposes `mmaccel_status_led_auto()` and
+`mmaccel_status_led_set()`. The benchmark uses blue for its CPU-only phase,
+returns to automatic mode for accelerator samples, and latches green on a full
+pass or red on any failure.
 
 The runtime arms S2MM before MM2S, applies 64-byte cache maintenance, enforces
 a one-second architectural-timer deadline, and resets both engines on timeout.

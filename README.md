@@ -4,6 +4,11 @@ Proof-of-concept INT8 matrix accelerator for the Avnet ZUBoard 1CG. It combines
 a custom LLVM MLIR dialect, an 8×8 SystemVerilog MAC engine, AXI DMA, and a
 bare-metal C++ benchmark running on Cortex-A53 core 0.
 
+ZUBoard RGB LED D4 reports execution state: blue is idle/CPU work, yellow is an
+active FPGA matrix multiplication, green is completion/pass, and red is an
+error. The hardware supplies automatic accelerator-state colors and the A53
+runtime can override them for application-level status.
+
 The same `mmaccel.matmul` kernel is compiled twice: once to optimized AArch64
 loops and once to a call into the FPGA offload runtime. The benchmark checks
 exact INT32 equality and reports 100 CPU and accelerator samples over UART as
@@ -22,7 +27,7 @@ pushed, use the local checkout explicitly:
 
 ```sh
 nix develop --override-input zub_1cg path:../zub_1cg
-bazel --override_module=zub_1cg=../zub_1cg test //compiler:lowering_test //rtl:core_test
+bazel --override_module=zub_1cg=../zub_1cg test //compiler:lowering_test //rtl:core_test //rtl:status_rgb_test
 bazel --override_module=zub_1cg=../zub_1cg build //firmware:benchmark
 ```
 
@@ -30,7 +35,7 @@ After the dependency is available remotely, the normal workflow is:
 
 ```sh
 nix develop
-bazel test //compiler:lowering_test //rtl:core_test //tests:benchmark_elf_test
+bazel test //compiler:lowering_test //rtl:core_test //rtl:status_rgb_test //tests:benchmark_elf_test
 bazel build //compiler:kernel_cpu //compiler:kernel_accelerator //firmware:benchmark
 ```
 

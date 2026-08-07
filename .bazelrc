@@ -15,3 +15,7 @@ build:host --platforms=@zub_1cg//sdk/platforms:host
 test:host --platforms=@zub_1cg//sdk/platforms:host
 test:onboard --spawn_strategy=local
 test:onboard --test_output=streamed
+test:onboard --test_env=MMACCEL_BITSTREAM
+test:onboard --test_env=MMACCEL_PSINIT
+test:onboard --test_env=XSCT
+test:onboard --test_env=ZUB_TTY

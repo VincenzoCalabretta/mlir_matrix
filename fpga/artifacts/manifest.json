@@ -2,9 +2,9 @@
   "schema": 1,
   "part": "xczu1cg-sbva484-1-e",
   "vivado": "2023.2",
-  "source_revision": "uncommitted",
+  "source_revision": "59075c8d9dcc9283d1b173a7a4f517649ae34994",
   "artifacts": {
-    "mmaccel.bit": "29132a9d8b0ee12bee7a11273fc0bcbf839688a272fa380935d75ac7fb7e736d",
+    "mmaccel.bit": "e44eca847b47e1ad00ac802412c2498796c9a1fc419ac82f3a5af7c23dc8ad88",
     "psu_init.tcl": "ee38a3b846798523c7278b0219dd20befdb868e4da40f5bba241f5772f56d2dc"
   }
 }

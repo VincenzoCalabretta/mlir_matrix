@@ -26,5 +26,6 @@ exec "$zub_ctl" watch-a53 \
   --tty "$tty" --baud 115200 --timeout 180 \
   --expect 'backend,iteration,a53_cycles,nanoseconds,pl_cycles,status,checksum' \
   --expect 'summary,cpu' --expect 'summary,accelerator' \
+  --expect 'status_led,0x00000102' \
   --expect '\[TEST PASS\] mmaccel_benchmark' \
   --fail-on '\[TEST FAIL\]'

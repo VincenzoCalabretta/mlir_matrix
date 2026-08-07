@@ -9,7 +9,9 @@ set_property target_language Verilog [current_project]
 set_property simulator_language Mixed [current_project]
 read_verilog -sv [file join $source_dir rtl mmaccel_core.sv]
 read_verilog -sv [file join $source_dir rtl mmaccel_axi.sv]
+read_verilog -sv [file join $source_dir rtl mmaccel_status_rgb.sv]
 read_verilog [file join $source_dir rtl mmaccel_axi_wrapper.v]
+read_xdc [file join $source_dir fpga zuboard_rgb_led.xdc]
 source [file join $script_dir create_bd.tcl]
 validate_bd_design
 save_bd_design

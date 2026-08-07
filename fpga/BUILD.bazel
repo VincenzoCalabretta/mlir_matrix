@@ -7,6 +7,7 @@ sh_binary(
         "build.tcl",
         "create_bd.tcl",
         "export_psu_init.tcl",
+        "zuboard_rgb_led.xdc",
         "//rtl",
         "@zub_1cg//sdk/boards/zub_1cg:psu_init",
     ],
@@ -29,4 +30,5 @@ exports_files([
     "build.tcl",
     "create_bd.tcl",
     "export_psu_init.tcl",
+    "zuboard_rgb_led.xdc",
 ])

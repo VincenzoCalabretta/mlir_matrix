@@ -22,6 +22,8 @@ constexpr uintptr_t kCyclesLo = 0x08;
 constexpr uintptr_t kCyclesHi = 0x0c;
 constexpr uintptr_t kVersion = 0x10;
 constexpr uintptr_t kDebug = 0x14;
+constexpr uintptr_t kLedControl = 0x18;
+constexpr uint32_t kLedOverrideEnable = 1U << 8;
 
 constexpr uintptr_t kMm2sControl = 0x00;
 constexpr uintptr_t kMm2sStatus = 0x04;
@@ -73,6 +75,12 @@ void program_address(uintptr_t low_register, uintptr_t high_register,
   reg(kDmaBase + high_register) = static_cast<uint32_t>(address >> 32U);
 }
 
+int32_t return_error(int32_t error) {
+  reg(kAcceleratorBase + kLedControl) =
+      kLedOverrideEnable | static_cast<uint32_t>(MMACCEL_LED_RED);
+  return error;
+}
+
 }  // namespace
 
 extern "C" uint64_t mmaccel_read_cycles(void) {
@@ -100,18 +108,20 @@ extern "C" uint64_t mmaccel_counter_frequency(void) {
 
 extern "C" int32_t mmaccel_runtime_init(void) {
   reg(kAcceleratorBase + kControl) = 2U;
-  return reg(kAcceleratorBase + kVersion) == kHardwareVersion
-             ? MMACCEL_OK
-             : MMACCEL_ERR_VERSION;
+  mmaccel_status_led_auto();
+  if (reg(kAcceleratorBase + kVersion) != kHardwareVersion)
+    return return_error(MMACCEL_ERR_VERSION);
+  return MMACCEL_OK;
 }
 
 extern "C" int32_t mmaccel_runtime_submit(const int8_t *lhs,
                                             const int8_t *rhs,
                                             int32_t *output) {
+  mmaccel_status_led_auto();
   if ((reinterpret_cast<uintptr_t>(lhs) & 63U) != 0U ||
       (reinterpret_cast<uintptr_t>(rhs) & 63U) != 0U ||
       (reinterpret_cast<uintptr_t>(output) & 63U) != 0U)
-    return MMACCEL_ERR_ALIGNMENT;
+    return return_error(MMACCEL_ERR_ALIGNMENT);
 
   for (size_t i = 0; i < kElements; ++i) {
     input_packet[i] = lhs[i];
@@ -123,12 +133,12 @@ extern "C" int32_t mmaccel_runtime_submit(const int8_t *lhs,
   reg(kDmaBase + kMm2sControl) = kDmaReset;
   reg(kDmaBase + kS2mmControl) = kDmaReset;
   if (!wait_reset_clear(kMm2sControl) || !wait_reset_clear(kS2mmControl))
-    return MMACCEL_ERR_DMA_RESET;
+    return return_error(MMACCEL_ERR_DMA_RESET);
 
   reg(kAcceleratorBase + kControl) = 2U;
   reg(kDmaBase + kS2mmControl) = kDmaRun;
   if (!wait_running(kS2mmStatus))
-    return MMACCEL_ERR_DMA_RESET;
+    return return_error(MMACCEL_ERR_DMA_RESET);
   program_address(kS2mmAddress, kS2mmAddressMsb,
                   reinterpret_cast<uintptr_t>(output));
   reg(kDmaBase + kS2mmLength) = static_cast<uint32_t>(kOutputBytes);
@@ -136,7 +146,7 @@ extern "C" int32_t mmaccel_runtime_submit(const int8_t *lhs,
   reg(kAcceleratorBase + kControl) = 1U;
   reg(kDmaBase + kMm2sControl) = kDmaRun;
   if (!wait_running(kMm2sStatus))
-    return MMACCEL_ERR_DMA_RESET;
+    return return_error(MMACCEL_ERR_DMA_RESET);
   program_address(kMm2sAddress, kMm2sAddressMsb,
                   reinterpret_cast<uintptr_t>(input_packet));
   reg(kDmaBase + kMm2sLength) = static_cast<uint32_t>(kInputBytes);
@@ -163,7 +173,7 @@ extern "C" int32_t mmaccel_runtime_submit(const int8_t *lhs,
       reg(kAcceleratorBase + kControl) = 2U;
       reg(kDmaBase + kMm2sControl) = kDmaReset;
       reg(kDmaBase + kS2mmControl) = kDmaReset;
-      return MMACCEL_ERR_TIMEOUT;
+      return return_error(MMACCEL_ERR_TIMEOUT);
     }
   } while ((accelerator_status & kAccelDone) == 0U ||
            (mm2s_status & kDmaIdle) == 0U ||
@@ -178,12 +188,25 @@ extern "C" int32_t mmaccel_runtime_submit(const int8_t *lhs,
   last_metrics.pl_cycles = (static_cast<uint64_t>(cycles_hi) << 32U) | cycles_lo;
 
   if (((mm2s_status | s2mm_status) & kDmaErrors) != 0U)
-    return MMACCEL_ERR_DMA;
+    return return_error(MMACCEL_ERR_DMA);
   if ((accelerator_status & kAccelProtocolError) != 0U)
-    return MMACCEL_ERR_PROTOCOL;
+    return return_error(MMACCEL_ERR_PROTOCOL);
 
   Xil_DCacheInvalidateRange(reinterpret_cast<INTPTR>(output), kOutputBytes);
   return MMACCEL_OK;
+}
+
+extern "C" void mmaccel_status_led_auto(void) {
+  reg(kAcceleratorBase + kLedControl) = 0U;
+}
+
+extern "C" void mmaccel_status_led_set(mmaccel_led_color_t color) {
+  reg(kAcceleratorBase + kLedControl) =
+      kLedOverrideEnable | (static_cast<uint32_t>(color) & 7U);
+}
+
+extern "C" uint32_t mmaccel_status_led_control(void) {
+  return reg(kAcceleratorBase + kLedControl);
 }
 
 extern "C" mmaccel_metrics_t mmaccel_runtime_last_metrics(void) {
