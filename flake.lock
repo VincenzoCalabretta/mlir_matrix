@@ -143,14 +143,16 @@
         "nixpkgs": "nixpkgs_3"
       },
       "locked": {
-        "lastModified": 1786104181,
-        "narHash": "sha256-IptsvmlfmL9KUx4sdiFiCc/Eb+LhfkwpKmSpz7rvFQA=",
-        "rev": "ed1751f8575f592dcaf9978f86d4a08c7b54a8a9",
+        "lastModified": 1786103757,
+        "narHash": "sha256-t+b7cjtaF0GDa8KfGf3f/a7utppLdAKItXRUdRQuJ3Y=",
+        "ref": "refs/heads/main",
+        "rev": "9392cc2b4b87c7a3add18cf03e77a5b0154da28b",
+        "revCount": 31,
         "type": "git",
         "url": "ssh://git@10.10.0.101/v/zub_1cg.git"
       },
       "original": {
-        "rev": "ed1751f8575f592dcaf9978f86d4a08c7b54a8a9",
+        "rev": "9392cc2b4b87c7a3add18cf03e77a5b0154da28b",
         "type": "git",
         "url": "ssh://git@10.10.0.101/v/zub_1cg.git"
       }

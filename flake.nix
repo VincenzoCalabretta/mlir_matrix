@@ -4,7 +4,7 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-25.05";
     vitis-tools.url = "path:/home/v/opt/vitis-flake";
-    zub_1cg.url = "git+ssh://git@10.10.0.101/v/zub_1cg.git?rev=ed1751f8575f592dcaf9978f86d4a08c7b54a8a9";
+    zub_1cg.url = "git+ssh://git@10.10.0.101/v/zub_1cg.git?rev=9392cc2b4b87c7a3add18cf03e77a5b0154da28b";
   };
 
   outputs = { self, nixpkgs, vitis-tools, zub_1cg }:

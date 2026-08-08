@@ -8,7 +8,7 @@ bazel_dep(name = "rules_cc", version = "0.1.1")
 bazel_dep(name = "zub_1cg", version = "0.1.0")
 git_override(
     module_name = "zub_1cg",
-    commit = "ed1751f8575f592dcaf9978f86d4a08c7b54a8a9",
+    commit = "9392cc2b4b87c7a3add18cf03e77a5b0154da28b",
     remote = "ssh://git@10.10.0.101/v/zub_1cg.git",
 )
 
