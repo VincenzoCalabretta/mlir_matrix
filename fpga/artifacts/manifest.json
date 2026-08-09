@@ -1,10 +1,15 @@
 {
-  "schema": 1,
+  "schema": 2,
   "part": "xczu1cg-sbva484-1-e",
   "vivado": "2023.2",
-  "source_revision": "59075c8d9dcc9283d1b173a7a4f517649ae34994",
+  "source_revision": "572f4a0b0e617f886106dcd80fcc5aeffcb5c6a9",
   "artifacts": {
-    "mmaccel.bit": "e44eca847b47e1ad00ac802412c2498796c9a1fc419ac82f3a5af7c23dc8ad88",
-    "psu_init.tcl": "ee38a3b846798523c7278b0219dd20befdb868e4da40f5bba241f5772f56d2dc"
+    "mmaccel.bit": "03d20bbfe74f855d1e24ab9e84daef5069c8acdbf20c8dea751582810fbc2d5b"
+  },
+  "local_generated_artifacts": {
+    "psu_init.tcl": {
+      "distributed": false,
+      "recipe": "bazel run //fpga:build_fpga"
+    }
   }
 }

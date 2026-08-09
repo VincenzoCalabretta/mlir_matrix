@@ -1,6 +1,7 @@
 if {$argc != 2} { error "usage: xsct export_psu_init.tcl DESIGN.xsa OUTPUT_DIR" }
-set xsa [lindex $argv 0]
-set output_dir [lindex $argv 1]
+set xsa [file normalize [lindex $argv 0]]
+set output_dir [file normalize [lindex $argv 1]]
+file mkdir $output_dir
 hsi open_hw_design $xsa
 hsi generate_app -hw [hsi current_hw_design] -os standalone \
   -proc psu_cortexa53_0 -app zynqmp_fsbl -sw fsbl \

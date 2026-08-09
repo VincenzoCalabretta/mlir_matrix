@@ -9,7 +9,8 @@ sh_binary(
         "export_psu_init.tcl",
         "zuboard_rgb_led.xdc",
         "//rtl",
-        "@zub_1cg//sdk/boards/zub_1cg:psu_init",
+        "@zub_1cg//sdk/boards/zub_1cg:avnet_bdf",
+        "@zub_1cg//sdk/boards/zub_1cg:board_preset.tcl",
     ],
     tags = [
         "local",

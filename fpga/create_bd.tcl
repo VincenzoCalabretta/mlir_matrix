@@ -1,12 +1,15 @@
 create_bd_design zub_mmaccel
 
 set ps [create_bd_cell -type ip -vlnv xilinx.com:ip:zynq_ultra_ps_e:* ps]
+zub1cg_apply_ps_preset $ps
 set_property -dict [list \
   CONFIG.PSU__USE__M_AXI_GP0 {1} \
+  CONFIG.PSU__USE__M_AXI_GP1 {0} \
   CONFIG.PSU__USE__M_AXI_GP2 {0} \
   CONFIG.PSU__USE__S_AXI_GP2 {1} \
   CONFIG.PSU__FPGA_PL0_ENABLE {1} \
   CONFIG.PSU__CRL_APB__PL0_REF_CTRL__FREQMHZ {100}] $ps
+zub1cg_write_ps_fingerprint $ps [file join $output_dir ps_configuration.json]
 
 set dma [create_bd_cell -type ip -vlnv xilinx.com:ip:axi_dma:* matrix_dma]
 set_property -dict [list \

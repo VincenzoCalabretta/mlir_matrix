@@ -1,0 +1,14 @@
+load(":publication_guard.bzl", "reject_restricted_sources")
+
+package(default_visibility = ["//visibility:public"])
+
+reject_restricted_sources(glob(["psu_init.tcl"], allow_empty = True))
+
+exports_files([
+    "README.md",
+    "manifest.json",
+    "mmaccel.bit",
+    "publication_guard.bzl",
+    "timing_summary.rpt",
+    "utilization.rpt",
+])
