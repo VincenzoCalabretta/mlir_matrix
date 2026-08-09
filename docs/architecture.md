@@ -1,5 +1,10 @@
 # Architecture and hardware ABI
 
+> New to MLIR? See [mlir_primer.md](mlir_primer.md) for a concept-to-file
+> map of the compiler below, and [`../../learn_mlir`](../../learn_mlir) for
+> a hands-on tutorial that rebuilds a miniature version of this same
+> pipeline step by step.
+
 The project compiles one `mmaccel.matmul` operation into two AArch64 entry
 points. The CPU backend expands the operation into signed loop arithmetic. The
 accelerator backend calls the bare-metal runtime, which stages operands, manages
