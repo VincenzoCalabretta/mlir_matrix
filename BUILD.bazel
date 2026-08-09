@@ -5,3 +5,12 @@ exports_files([
     "flake.lock",
     "flake.nix",
 ])
+
+sh_binary(
+    name = "pipeline",
+    srcs = ["pipeline.sh"],
+    tags = [
+        "local",
+        "manual",
+    ],
+)
