@@ -34,54 +34,6 @@
         "type": "github"
       }
     },
-    "nixpkgs-node": {
-      "locked": {
-        "lastModified": 1688392541,
-        "narHash": "sha256-lHrKvEkCPTUO+7tPfjIcb7Trk6k31rz18vkyqmkeJfY=",
-        "owner": "NixOS",
-        "repo": "nixpkgs",
-        "rev": "ea4c80b39be4c09702b0cb3b42eab59e2ba4f24b",
-        "type": "github"
-      },
-      "original": {
-        "owner": "NixOS",
-        "ref": "nixos-22.11",
-        "repo": "nixpkgs",
-        "type": "github"
-      }
-    },
-    "nixpkgs-old": {
-      "locked": {
-        "lastModified": 1735563628,
-        "narHash": "sha256-OnSAY7XDSx7CtDoqNh8jwVwh4xNL/2HaJxGjryLWzX8=",
-        "owner": "NixOS",
-        "repo": "nixpkgs",
-        "rev": "b134951a4c9f3c995fd7be05f3243f8ecd65d798",
-        "type": "github"
-      },
-      "original": {
-        "owner": "NixOS",
-        "ref": "nixos-24.05",
-        "repo": "nixpkgs",
-        "type": "github"
-      }
-    },
-    "nixpkgs_2": {
-      "locked": {
-        "lastModified": 1785692966,
-        "narHash": "sha256-vUfIeBEfpbAfZ5zjgIkYk7eHBeVfCYVjLbWnMkseYnk=",
-        "owner": "NixOS",
-        "repo": "nixpkgs",
-        "rev": "643809054d65fdd466a63e3155b8c498cb483c04",
-        "type": "github"
-      },
-      "original": {
-        "owner": "NixOS",
-        "ref": "nixos-unstable",
-        "repo": "nixpkgs",
-        "type": "github"
-      }
-    },
     "nixpkgs_3": {
       "locked": {
         "lastModified": 1785318670,
@@ -101,7 +53,6 @@
     "root": {
       "inputs": {
         "nixpkgs": "nixpkgs",
-        "vitis-tools": "vitis-tools",
         "zub_1cg": "zub_1cg"
       }
     },
@@ -118,23 +69,6 @@
         "owner": "nix-systems",
         "repo": "default",
         "type": "github"
-      }
-    },
-    "vitis-tools": {
-      "inputs": {
-        "nixpkgs": "nixpkgs_2",
-        "nixpkgs-node": "nixpkgs-node",
-        "nixpkgs-old": "nixpkgs-old"
-      },
-      "locked": {
-        "lastModified": 1786107162,
-        "narHash": "sha256-5XGCSJOL3gT1uCjPfHtrFQSAd7l7hsAGmY7SJIExUwc=",
-        "path": "/home/v/opt/vitis-flake",
-        "type": "path"
-      },
-      "original": {
-        "path": "/home/v/opt/vitis-flake",
-        "type": "path"
       }
     },
     "zub_1cg": {
